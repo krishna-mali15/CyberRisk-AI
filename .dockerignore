@@ -1,0 +1,47 @@
+# ========================================================
+# CyberRisk AI - .dockerignore
+# Excludes sensitive data, caches, and local environments
+# ========================================================
+
+# Sensitive environment files and credentials
+.env
+.env.*
+*.env
+*.key
+*.pem
+.streamlit/secrets.toml
+
+# Version control
+.git/
+.gitignore
+
+# Python cache & virtual environment
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# Test artifacts and caches
+.pytest_cache/
+.coverage
+htmlcov/
+tests/
+
+# Temporary and scratch files
+scratch/
+*.log
+*.tmp
+
+# SQLite database files (persisted via docker-compose volume, not baked into image)
+data/*.db
+*.db
+*.sqlite3
+
+# OS & IDE metadata
+.vscode/
+.idea/
+Thumbs.db
+ehthumbs.db
+Desktop.ini

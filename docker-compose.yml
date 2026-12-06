@@ -1,0 +1,23 @@
+services:
+  cyberrisk-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cyberrisk-ai
+    restart: unless-stopped
+    ports:
+      - "8501:8501"   # Streamlit UI: http://localhost:8501
+      - "8000:8000"   # FastAPI Backend: http://localhost:8000 & docs at /docs
+    volumes:
+      # Mount local data directory so SQLite database persists across container restarts
+      - ./data:/app/data
+    environment:
+      - BACKEND_HOST=0.0.0.0
+      - BACKEND_PORT=8000
+      - DATABASE_PATH=/app/data/cyberrisk.db
+      - SECRET_KEY=cyberrisk-ai-secret-key-change-in-production-2026
+      - LOG_LEVEL=INFO
+      - PYTHONUNBUFFERED=1
+    env_file:
+      - path: .env
+        required: false
